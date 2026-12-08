@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo Checkout | Crystal Beauty</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .receipt { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+        .receipt dt, .receipt dd { margin: 0; }
+        .receipt dd { text-align: right; }
+        .deposit-total { font-size: 1.3rem; font-weight: 700; }
+        .demo-actions { display: grid; gap: 12px; margin-top: 24px; }
+        .demo-actions .button { margin: 0; }
+        .secondary { background: #e6dcd3; color: #302821; }
+        .secondary:hover { background: #d7c7ba; }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
+    <a th:href="@{/appointments/mine}">My appointments</a>
+</header>
+<main class="booking-page">
+    <p class="eyebrow">SCHOOL PROJECT · DEMO PAYMENT</p>
+    <h1>Pay your deposit</h1>
+    <p class="notice">This is a simulated checkout. No real money is transferred.
+        No card details are needed. Do not enter real payment information.</p>
+    <p class="notice" role="status" th:if="${paymentMessage != null}"
+       th:text="${paymentMessage}"></p>
+    <section class="service-card" aria-label="Reservation summary">
+        <p>Reservation <strong th:text="${appointment.id}"></strong></p>
+        <h2 th:text="${appointment.beautyService.name}">Treatment</h2>
+        <p>With <span th:text="${appointment.professional.name}"></span></p>
+        <p th:text="${#temporals.format(appointment.startTime.atZone(displayZone),
+            'dd MMM yyyy, HH:mm')}"></p>
+        <p>Customer: <span th:text="${appointment.customerName}"></span></p>
+        <dl class="receipt">
+            <dt>Saved appointment price</dt>
+            <dd>€<span th:text="${#numbers.formatDecimal(appointment.bookedPrice, 1, 2)}"></span></dd>
+            <dt class="deposit-total">25% deposit today</dt>
+            <dd class="deposit-total">€<span th:text="${#numbers.formatDecimal(appointment.depositAmount, 1, 2)}"></span></dd>
+            <dt>Balance after the deposit</dt>
+            <dd>€<span th:text="${#numbers.formatDecimal(appointment.bookedPrice.subtract(appointment.depositAmount), 1, 2)}"></span></dd>
+        </dl>
+    </section>
+    <section class="service-card" th:if="${canPay}" style="margin-top: 24px">
+        <h2>Demonstrate a payment</h2>
+        <p>Payment method: demo card ending 4242.</p>
+        <p>Your reservation is held until
+            <strong th:text="${#temporals.format(appointment.holdExpiresAt.atZone(displayZone),
+                'dd MMM yyyy, HH:mm:ss')}"></strong> (Dublin time).</p>
+        <form class="demo-actions" method="post"
+              th:action="@{/appointments/{id}/deposit/demo/submit(id=${appointment.id})}">
+            <button class="button" type="submit" name="outcome" value="SUCCESS">
+                Pay €<span th:text="${#numbers.formatDecimal(appointment.depositAmount, 1, 2)}"></span> (demo)
+            </button>
+            <button class="button secondary" type="submit" name="outcome" value="DECLINED">
+                Simulate declined payment
+            </button>
+            <button class="button secondary" type="submit" name="outcome" value="CANCELLED">
+                Cancel checkout
+            </button>
+        </form>
+        <p>Closing checkout does not cancel the appointment or extend its original hold.</p>
+    </section>
+    <div th:unless="${canPay}">
+        <p class="notice" th:if="${appointment.depositStatus != null
+            and appointment.depositStatus.name() == 'PAID'}">The deposit is already recorded.
+            Check My appointments for the confirmation and payment reference.</p>
+        <p class="notice" th:unless="${appointment.depositStatus != null
+            and appointment.depositStatus.name() == 'PAID'}">This reservation is no longer available for payment.
+            Please make a new reservation.</p>
+    </div>
+    <p><a th:href="@{/appointments/mine}">Back to My appointments</a></p>
+</main>
+<footer><p>Crystal Beauty · School project demonstration</p></footer>
+</body>
+</html>
