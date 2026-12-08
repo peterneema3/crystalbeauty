@@ -28,7 +28,8 @@ class DepositWebIntegrationTest {
     @Autowired MockMvc mvc;
     @Autowired AppointmentRepository appointments;
     @Autowired AppointmentService booking;
-    @Autowired AppointmentPaymentService payments;
+    @Autowired
+    AppointmentPaymentService payments;
     @Autowired CustomerAccountRepository accounts;
     @Autowired BeautyServiceRepository services;
     @Autowired ProfessionalRepository professionals;
