@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Appointments | Crystal Beauty</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="site-header">
+    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
+
+    <nav aria-label="Account navigation">
+        <a th:href="@{/services}">Browse services</a>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="button" type="submit">Sign out</button>
+        </form>
+    </nav>
+</header>
+
+<main>
+    <section class="introduction">
+        <h1>My appointments</h1>
+        <p>Appointment times are shown in Dublin local time.</p>
+    </section>
+
+    <p class="notice" role="status" th:if="${bookingMessage != null}" th:text="${bookingMessage}"></p>
+    <p class="notice" role="status" th:if="${paymentMessage != null}" th:text="${paymentMessage}"></p>
+    <p class="notice">School project demo: all payments are simulated. No real money is charged.</p>
+
+    <div class="empty-state"
+         th:if="${#lists.isEmpty(appointments)}">
+        <p>You have no appointments yet.</p>
+        <a class="button" th:href="@{/services}">
+            Browse treatments
+        </a>
+    </div>
+
+    <section class="service-grid" aria-label="Your appointments">
+        <article class="service-card"
+                 th:each="appointment : ${appointments}">
+
+            <p class="professional"
+               th:text="${appointment.professional.name}">
+                Professional
+            </p>
+
+            <h2 th:text="${appointment.beautyService.name}">
+                Treatment
+            </h2>
+
+            <p>
+                <strong>Reference</strong>
+                <span th:text="${appointment.id}">1</span>
+            </p>
+
+            <p>
+                <strong>Starts</strong>
+                <span th:text="${#temporals.format(
+                    appointment.startTime.atZone(displayZone),
+                    'dd MMM yyyy, HH:mm')}">
+                    Date and time
+                </span>
+            </p>
+
+            <p>
+                <strong>Ends</strong>
+                <span th:text="${#temporals.format(
+                    appointment.endTime.atZone(displayZone),
+                    'dd MMM yyyy, HH:mm')}">
+                    Date and time
+                </span>
+            </p>
+
+            <div th:if="${appointment.bookedPrice != null}">
+                <p><strong>Saved appointment price</strong>
+                    €<span th:text="${#numbers.formatDecimal(appointment.bookedPrice, 1, 2)}">100.00</span></p>
+                <p><strong>25% deposit</strong>
+                    €<span th:text="${#numbers.formatDecimal(appointment.depositAmount, 1, 2)}">25.00</span></p>
+                <p th:if="${appointment.depositStatus != null and appointment.depositStatus.name() == 'PAID'}">
+                    Deposit recorded. Remaining balance at reception:
+                    €<span th:text="${#numbers.formatDecimal(appointment.remainingBalance, 1, 2)}">75.00</span>
+                </p>
+            </div>
+            <p th:if="${appointment.paymentIntentId != null
+                and appointment.paymentIntentId.startsWith('demo_payment_')}">
+                Demo payment completed. No real money was charged.
+                Reference: <span th:text="${appointment.paymentIntentId}"></span>
+            </p>
+            <p th:if="${appointment.bookedPrice == null}">
+                This appointment predates saved pricing. Contact reception to check the price and payment.
+            </p>
+            <div th:if="${appointment.depositStatus != null}">
+                <p th:if="${appointment.depositStatus.name() == 'REFUND_PENDING'}">
+                    Payment arrived after the reservation became unavailable. A full deposit refund is pending.
+                </p>
+                <p th:if="${appointment.depositStatus.name() == 'REFUNDED'}">
+                    Your deposit has been refunded because the reservation was no longer available.
+                </p>
+                <p th:if="${appointment.depositStatus.name() == 'REFUND_FAILED'}">
+                    The deposit refund needs attention. Please contact reception with your appointment reference.
+                </p>
+            </div>
+
+            <div th:if="${appointment.status.name() == 'PENDING_PAYMENT'}">
+                <p th:if="${appointment.holdExpiresAt == null}">
+                    Awaiting payment. Please contact reception
+                    to check this reservation.
+                </p>
+
+                <div th:if="${appointment.holdExpiresAt != null}">
+                    <p th:if="${appointment.holdExpiresAt.isAfter(currentTime)}">
+                        Awaiting deposit. Your time is temporarily held until
+                        <span th:text="${#temporals.format(appointment.holdExpiresAt.atZone(displayZone), 'dd MMM yyyy, HH:mm:ss')}"></span>.
+                        Complete payment before this deadline.
+                    </p>
+
+                    <p th:unless="${appointment.holdExpiresAt.isAfter(currentTime)}">
+                        The payment hold has expired.
+                        Please make a new reservation.
+                    </p>
+                </div>
+            </div>
+
+            <form method="post" th:action="@{/appointments/{id}/deposit(id=${appointment.id})}"
+                  th:if="${appointment.status.name() == 'PENDING_PAYMENT'
+                    and appointment.holdExpiresAt != null and appointment.holdExpiresAt.isAfter(currentTime)
+                    and appointment.startTime.isAfter(currentTime)
+                    and appointment.depositAmount != null and appointment.depositStatus != null
+                    and appointment.depositStatus.name() == 'UNPAID'}">
+                <button class="button" type="submit">Pay deposit</button>
+            </form>
+            <form method="post" th:action="@{/appointments/{id}/deposit/check(id=${appointment.id})}"
+                  th:if="${appointment.checkoutSessionId != null and appointment.depositStatus != null
+                    and (appointment.depositStatus.name() == 'UNPAID'
+                    or appointment.depositStatus.name() == 'REFUND_PENDING')}">
+                <button class="button" type="submit">Refresh reservation status</button>
+            </form>
+            <p th:if="${appointment.status.name() == 'EXPIRED'}">
+                Reservation expired. Please make a new reservation.
+            </p>
+
+            <p th:if="${appointment.status.name() == 'CONFIRMED'}">
+                Confirmed
+            </p>
+
+            <p th:if="${appointment.status.name() == 'COMPLETED'}">
+                Completed
+            </p>
+
+            <p th:if="${appointment.status.name() == 'CANCELLED'}">
+                Cancelled
+            </p>
+        </article>
+    </section>
+</main>
+
+<footer>
+    <p>Crystal Beauty · Arnotts, Henry Street, Dublin</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Our Services | Crystal Beauty</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="site-header">
+
+    <a class="brand"
+       th:href="@{/services}">
+        Crystal Beauty
+    </a>
+
+    <span>
+        Arnotts, Henry Street, Dublin
+    </span>
+
+    <a th:href="@{/register}">
+        Register
+    </a>
+
+    <a th:href="@{/login}">
+        Sign in
+    </a>
+
+    <form th:action="@{/logout}"
+          method="post">
+
+        <button class="button"
+                type="submit">
+            Sign out
+        </button>
+
+    </form>
+
+    <a th:href="@{/appointments/mine}">
+        My appointments
+    </a>
+
+</header>
+
+<main>
+
+    <section class="introduction">
+
+        <p class="eyebrow">
+            Makeup · Skin · Brows · Lashes
+        </p>
+
+        <h1>
+            Find your next treatment
+        </h1>
+
+        <p>
+            Explore treatments with Neema Peter, Nicole and Keys.
+            Open Wednesday to Sunday, 08:00–19:00.
+        </p>
+
+    </section>
+
+    <p class="notice"
+       role="status"
+       th:if="${bookingMessage != null}"
+       th:text="${bookingMessage}">
+        Reservation message
+    </p>
+
+    <div class="empty-state"
+         th:if="${#lists.isEmpty(services)}">
+        No services are available at the moment.
+    </div>
+
+    <section class="service-grid"
+             aria-label="Beauty services">
+
+        <article class="service-card"
+                 th:each="service : ${services}">
+
+            <p class="professional"
+               th:text="${service.professional.name}">
+                Professional
+            </p>
+
+            <h2 th:text="${service.name}">
+                Service name
+            </h2>
+
+            <p class="duration">
+
+                <span th:text="${service.durationMinutes}">
+                    90
+                </span>
+
+                minutes
+            </p>
+
+            <p class="price">
+
+                €<span th:text="${#numbers.formatDecimal(
+                    service.price, 1, 2)}">
+                    150.00
+                </span>
+
+            </p>
+
+            <p class="returning-price"
+               th:if="${service.returningCustomerPrice != null}">
+
+                Returning customer price
+
+                €<span th:text="${#numbers.formatDecimal(
+                    service.returningCustomerPrice, 1, 2)}">
+                    200.00
+                </span>
+
+            </p>
+
+            <a class="button"
+               th:href="@{/appointments/new(
+                   serviceId=${service.id})}">
+                Book appointment
+            </a>
+
+        </article>
+
+    </section>
+
+    <aside class="booking-information">
+
+        <h2>Before you book</h2>
+
+        <p>
+            A 25% deposit is required to confirm a booking.
+            The remaining balance can be paid at reception by
+            card, cash or mobile payment.
+        </p>
+
+        <p>
+            Out-of-hours bridal and editorial/photoshoot
+            appointments with Neema require at least
+            21 days' notice.
+        </p>
+
+        <p>
+            Deposits are retained for customer cancellations
+            made less than 48 hours before the appointment.
+
+            Customer cancellation at least 48 hours beforehand
+            receives a full deposit refund.
+
+            If your professional cancels,
+            your deposit is refunded.
+
+            Contact reception for cancellations.
+        </p>
+
+    </aside>
+
+</main>
+
+<footer>
+    <p>
+        Crystal Beauty · Arnotts, Henry Street, Dublin
+    </p>
+</footer>
+
+</body>
+</html>

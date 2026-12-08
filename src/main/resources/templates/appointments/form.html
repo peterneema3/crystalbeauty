@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Book an Appointment | Crystal Beauty</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="site-header">
+    <a class="brand"
+       th:href="@{/services}">
+        Crystal Beauty
+    </a>
+
+    <span>Arnotts, Henry Street, Dublin</span>
+</header>
+
+<main class="booking-page">
+
+    <h1>Book an appointment</h1>
+
+    <section class="service-card">
+
+        <h2 th:text="${service.name}">
+            Treatment
+        </h2>
+
+        <p>
+            With
+            <span th:text="${service.professional.name}">
+                Professional
+            </span>
+            ·
+            <span th:text="${service.durationMinutes}">
+                90
+            </span>
+            minutes
+        </p>
+
+        <p>
+            Standard price:
+            €<span th:text="${#numbers.formatDecimal(
+                service.price, 1, 2)}">
+                150.00
+            </span>
+        </p>
+
+        <p th:if="${service.returningCustomerPrice != null}">
+            Returning customer price:
+            €<span th:text="${#numbers.formatDecimal(
+                service.returningCustomerPrice, 1, 2)}">
+                200.00
+            </span>.
+
+            For Botox, this applies after a previous completed
+            Botox appointment at Crystal Beauty.
+
+            Eligibility and the 25% deposit are saved
+            when you reserve.
+        </p>
+
+        <p>
+            A 25% deposit confirms your reservation.
+            You can review your saved price before paying.
+        </p>
+
+        <p>
+            All appointment times are in Dublin local time.
+        </p>
+
+    </section>
+
+    <p class="notice">
+        Regular hours are Wednesday to Sunday, 08:00–19:00.
+        Neema's out-of-hours bridal and editorial/photoshoot
+        appointments require at least 21 days' notice.
+    </p>
+
+    <form class="booking-form"
+          th:action="@{/appointments/new}"
+          method="get">
+
+        <input type="hidden"
+               name="serviceId"
+               th:value="${service.id}">
+
+        <label for="selectedDate">
+            Choose a date
+        </label>
+
+        <input id="selectedDate"
+               name="date"
+               type="date"
+               th:value="${selectedDate}"
+               required>
+
+        <button class="button"
+                type="submit">
+            Show available times
+        </button>
+
+    </form>
+
+    <p class="notice"
+       th:if="${#lists.isEmpty(availableTimes)}">
+        No online appointments are available for this date.
+        Choose another date or contact reception.
+    </p>
+
+    <form class="booking-form"
+          th:action="@{/appointments/reserve(
+              serviceId=${service.id})}"
+          th:object="${appointmentForm}"
+          method="post">
+
+        <input type="hidden"
+               th:field="*{date}">
+
+        <p class="field-error"
+           th:errors="*{date}"></p>
+
+        <div class="field-error"
+             role="alert"
+             th:if="${#fields.hasGlobalErrors()}">
+
+            <p th:each="error : ${#fields.globalErrors()}"
+               th:text="${error}"></p>
+
+        </div>
+
+        <label for="time">
+            Available start time
+        </label>
+
+        <select id="time"
+                th:field="*{time}"
+                required>
+
+            <option value="">
+                Select a time
+            </option>
+
+            <option th:each="slot : ${availableTimes}"
+                    th:value="${slot}"
+                    th:text="${slot}">
+                10:00
+            </option>
+
+        </select>
+
+        <p class="field-error"
+           th:errors="*{time}"></p>
+
+        <label for="customerName">
+            Full name
+        </label>
+
+        <input id="customerName"
+               type="text"
+               th:field="*{customerName}"
+               autocomplete="name"
+               maxlength="100"
+               required>
+
+        <p class="field-error"
+           th:errors="*{customerName}"></p>
+
+        <label for="email">
+            Email address
+        </label>
+
+        <input id="email"
+               type="email"
+               th:field="*{email}"
+               autocomplete="email"
+               maxlength="254"
+               required>
+
+        <p class="field-error"
+           th:errors="*{email}"></p>
+
+        <p>
+            Availability is checked again when you submit.
+            A successful reservation holds the time for
+            15 minutes while awaiting its deposit.
+        </p>
+
+        <button class="button"
+                type="submit"
+                th:disabled="${#lists.isEmpty(availableTimes)}">
+            Reserve appointment
+        </button>
+
+        <a th:href="@{/services}">
+            Back to services
+        </a>
+
+    </form>
+
+</main>
+
+<footer>
+    <p>
+        Crystal Beauty · Arnotts, Henry Street, Dublin
+    </p>
+</footer>
+
+</body>
+</html>

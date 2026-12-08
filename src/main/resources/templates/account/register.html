@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create an Account | Crystal Beauty</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="site-header">
+    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
+</header>
+
+<main class="booking-page">
+    <h1>Create an account</h1>
+
+    <form class="booking-form"
+          th:action="@{/register}"
+          th:object="${registrationForm}"
+          method="post">
+
+        <div class="field-error" role="alert"
+             th:if="${#fields.hasGlobalErrors()}">
+            <p th:each="error : ${#fields.globalErrors()}"
+               th:text="${error}"></p>
+        </div>
+
+        <label for="name">Full name</label>
+        <input id="name" type="text"
+               th:field="*{name}"
+               maxlength="100"
+               autocomplete="name" required>
+        <p class="field-error" th:errors="*{name}"></p>
+
+        <label for="email">Email address</label>
+        <input id="email" type="email"
+               th:field="*{email}"
+               maxlength="254"
+               autocomplete="email" required>
+        <p class="field-error" th:errors="*{email}"></p>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password"
+               minlength="12" maxlength="128"
+               autocomplete="new-password" required>
+        <p>Use between 12 and 128 characters.</p>
+        <p class="field-error" th:errors="*{password}"></p>
+
+        <label for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" name="confirmPassword"
+               type="password"
+               autocomplete="new-password" required>
+        <p class="field-error" th:errors="*{confirmPassword}"></p>
+
+        <button class="button" type="submit">Create account</button>
+
+        <a th:href="@{/login}">Already registered? Sign in</a>
+    </form>
+</main>
+
+</body>
+</html>
