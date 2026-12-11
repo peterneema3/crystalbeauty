@@ -70,6 +70,11 @@ public class Appointment {
 
     private String refundId;
 
+    private Instant cancelledAt;
+
+    @Column(precision = 10, scale = 2)
+    private BigDecimal refundAmount;
+
     public Appointment() {
     }
 
@@ -213,7 +218,27 @@ public class Appointment {
         this.refundId = refundId;
     }
 
+    public Instant getCancelledAt() {
+        return cancelledAt;
+    }
+
+    public void setCancelledAt(Instant cancelledAt) {
+        this.cancelledAt = cancelledAt;
+    }
+
+    public BigDecimal getRefundAmount() {
+        return refundAmount;
+    }
+
+    public void setRefundAmount(BigDecimal refundAmount) {
+        this.refundAmount = refundAmount;
+    }
+
     public BigDecimal getRemainingBalance() {
+        if (status == AppointmentStatus.CANCELLED) {
+            return new BigDecimal("0.00");
+        }
+
         if (bookedPrice == null) {
             return null;
         }
