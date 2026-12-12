@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage Accounts | Crystal Beauty</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
+    <a th:href="@{/staff/appointments}">Reception appointments</a>
+    <form th:action="@{/logout}" method="post"><button class="button" type="submit">Sign out</button></form>
+</header>
+<main>
+    <section class="introduction">
+        <h1>Manage accounts</h1>
+        <p>Customers manage their own bookings. Staff can view reception appointments.
+            Administrators also manage accounts.</p>
+    </section>
+    <p class="notice" role="status" th:if="${accountMessage != null}" th:text="${accountMessage}"></p>
+    <section class="booking-page">
+        <h2>Create a staff account</h2>
+        <form class="booking-form" method="post" th:action="@{/admin/users/staff}" th:object="${staffForm}">
+            <div class="field-error" role="alert" th:if="${#fields.hasAnyErrors()}">
+                <p th:each="error : ${#fields.allErrors()}" th:text="${error}"></p>
+            </div>
+            <label for="name">Staff name</label>
+            <input id="name" type="text" th:field="*{name}" maxlength="100" required>
+            <label for="email">Staff email</label>
+            <input id="email" type="email" th:field="*{email}" maxlength="254" autocomplete="off" required>
+            <label for="password">Password (12–128 characters)</label>
+            <input id="password" name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" minlength="12" maxlength="128" autocomplete="new-password" required>
+            <button class="button" type="submit">Create staff account</button>
+        </form>
+    </section>
+    <h2>Accounts</h2>
+    <p>Disabling an account blocks new sign-ins. An existing signed-in session continues until sign-out or session expiry.</p>
+    <p>Administrator accounts are protected from disabling on this page.</p>
+    <section class="service-grid" aria-label="Accounts">
+        <article class="service-card" th:each="account : ${accounts.content}">
+            <h3 th:text="${account.name}"></h3>
+            <p th:text="${account.email}"></p>
+            <p th:switch="${account.role.name()}">
+                <span th:case="'CUSTOMER'">Customer</span>
+                <span th:case="'STAFF'">Reception staff</span>
+                <span th:case="'ADMIN'">Administrator</span>
+            </p>
+            <p th:text="${account.enabled ? 'Enabled' : 'Disabled'}"></p>
+            <form method="post" th:if="${account.role.name() != 'ADMIN'}"
+                  th:action="@{/admin/users/{id}/enabled(id=${account.id})}">
+                <input type="hidden" name="enabled" th:value="${!account.enabled}">
+                <button class="button" type="submit" th:text="${account.enabled ? 'Disable account' : 'Enable account'}"></button>
+            </form>
+        </article>
+    </section>
+    <nav aria-label="Account pages">
+        <a th:if="${accounts.hasPrevious()}" th:href="@{/admin/users(page=${accounts.number - 1})}">Previous</a>
+        <span th:text="${'Page ' + (accounts.number + 1)}"></span>
+        <a th:if="${accounts.hasNext()}" th:href="@{/admin/users(page=${accounts.number + 1})}">Next</a>
+    </nav>
+</main>
+<footer><p>Crystal Beauty · School project demonstration</p></footer>
+</body>
+</html>

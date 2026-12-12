@@ -116,6 +116,14 @@
                 <span th:text="${appointment.paymentIntentId}"></span>
             </p>
 
+            <div th:if="${appointment.receptionPaymentReference != null and appointment.receptionAmount != null and appointment.receptionPaymentMethod != null}">
+                <p>Demo reception payment recorded:
+                    €<span th:text="${#numbers.formatDecimal(appointment.receptionAmount, 1, 2)}"></span>
+                    (<span th:text="${appointment.receptionPaymentMethod.displayName}"></span>).</p>
+                <p>Reference: <span th:text="${appointment.receptionPaymentReference}"></span></p>
+                <p>Paid in full. No real money was transferred.</p>
+            </div>
+
             <p th:if="${appointment.bookedPrice == null}">
                 This appointment predates saved pricing.
                 Contact reception to check the price and payment.
@@ -194,6 +202,8 @@
             <p th:if="${appointment.status.name() == 'COMPLETED'}">
                 Completed
             </p>
+            <p th:if="${appointment.completedAt != null}">Completion recorded on
+                <span th:text="${#temporals.format(appointment.completedAt.atZone(displayZone), 'dd MMM yyyy, HH:mm')}"></span>.</p>
 
             <div th:if="${appointment.status.name() == 'CANCELLED'}">
                 <p><strong>Cancelled</strong></p>
@@ -228,7 +238,7 @@
                 </p>
             </div>
 
-            <p th:if="${appointment.startTime.isAfter(currentTime)
+            <p th:if="${!appointment.hasReceptionPaymentData() and appointment.startTime.isAfter(currentTime)
                 and (appointment.status.name() == 'CONFIRMED'
                 or (appointment.status.name() == 'PENDING_PAYMENT'
                 and appointment.holdExpiresAt != null

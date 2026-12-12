@@ -23,15 +23,15 @@
         Arnotts, Henry Street, Dublin
     </span>
 
-    <a th:href="@{/register}">
+    <a th:if="${!signedIn}" th:href="@{/register}">
         Register
     </a>
 
-    <a th:href="@{/login}">
+    <a th:if="${!signedIn}" th:href="@{/login}">
         Sign in
     </a>
 
-    <form th:action="@{/logout}"
+    <form th:if="${signedIn}" th:action="@{/logout}"
           method="post">
 
         <button class="button"
@@ -41,9 +41,12 @@
 
     </form>
 
-    <a th:href="@{/appointments/mine}">
+    <a th:if="${customer}" th:href="@{/appointments/mine}">
         My appointments
     </a>
+
+    <a th:if="${staff}" th:href="@{/staff/appointments}">Reception appointments</a>
+    <a th:if="${admin}" th:href="@{/admin/users}">Manage accounts</a>
 
 </header>
 
@@ -123,7 +126,7 @@
 
             </p>
 
-            <a class="button"
+            <a class="button" th:if="${!signedIn or customer}"
                th:href="@{/appointments/new(
                    serviceId=${service.id})}">
                 Book appointment
@@ -159,7 +162,7 @@
             If your professional cancels,
             your deposit is refunded.
 
-            Contact reception for cancellations.
+            Customers can cancel eligible appointments from My appointments. Contact reception if you need help.
         </p>
 
     </aside>

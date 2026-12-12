@@ -40,7 +40,8 @@ public class CustomerAccountService implements UserDetailsService {
 
         return User.withUsername(account.getEmail())
                 .password(account.getPasswordHash())
-                .roles("CUSTOMER")
+                .roles(account.getRole().name())
+                .disabled(!account.isEnabled())
                 .build();
     }
 }

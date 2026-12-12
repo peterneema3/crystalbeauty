@@ -1,10 +1,111 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cancel Appointment | Crystal Beauty</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+
+<header class="site-header">
+    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
+    <a th:href="@{/appointments/mine}">My appointments</a>
+</header>
+
+<main class="booking-page">
+    <h1>Cancel appointment</h1>
+
+    <p class="notice">
+        School project: any deposit refund shown here is simulated.
+        No real money is transferred.
+    </p>
+
+    <p class="notice" role="status"
+       th:if="${cancellationMessage != null}"
+       th:text="${cancellationMessage}"></p>
+
+    <section class="service-card">
+        <p>
+            Reservation
+            <strong th:text="${appointment.id}"></strong>
+        </p>
+
+        <h2 th:text="${appointment.beautyService.name}">Treatment</h2>
+
+        <p>
+            With
+            <span th:text="${appointment.professional.name}"></span>
+        </p>
+
+        <p>
+            Starts
+            <span th:text="${#temporals.format(
+                appointment.startTime.atZone(displayZone),
+                'dd MMM yyyy, HH:mm')}"></span>
+            (Dublin time)
+        </p>
+
+        <p th:if="${appointment.depositAmount != null}">
+            Saved deposit:
+            €<span th:text="${#numbers.formatDecimal(
+                appointment.depositAmount, 1, 2)}"></span>
+        </p>
+
+        <p th:if="${cancellation.refundAmount != null}">
+            <strong>
+                Demo refund:
+                €<span th:text="${#numbers.formatDecimal(
+                    cancellation.refundAmount, 1, 2)}"></span>
+            </strong>
+        </p>
+
+        <p th:text="${cancellation.explanation}"></p>
+
+        <p th:if="${appointment.refundId != null}">
+            Demo refund reference:
+            <span th:text="${appointment.refundId}"></span>
+        </p>
+    </section>
+
+    <div th:unless="${cancellation.alreadyCancelled}">
+        <p>
+            Your refund depends on when you confirm.
+            If the refund or payment status changes, you will be asked
+            to review the updated outcome before cancelling.
+        </p>
+
+        <form method="post"
+              th:action="@{/appointments/{id}/cancel(id=${appointment.id})}">
+
+            <input type="hidden"
+                   name="expectedRefundAmount"
+                   th:value="${cancellation.refundAmount.toPlainString()}">
+
+            <input type="hidden"
+                   name="expectedDepositStatus"
+                   th:value="${appointment.depositStatus}">
+
+            <button class="button" type="submit">
+                Confirm cancellation
+            </button>
+        </form>
+
+        <p>
+            <a th:href="@{/appointments/mine}">Keep my appointment</a>
+        </p>
+    </div>
+
+    <p th:if="${cancellation.alreadyCancelled}">
+        <a th:href="@{/appointments/mine}">
+            Back to My appointments
+        </a>
+    </p>
+</main>
+
+<footer>
+    <p>Crystal Beauty · School project demonstration</p>
+</footer>
 
 </body>
 </html>

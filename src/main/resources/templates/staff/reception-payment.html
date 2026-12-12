@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reception Payment | Crystal Beauty</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
+    <a th:href="@{/staff/appointments}">Reception appointments</a>
+    <form th:action="@{/logout}" method="post"><button class="button" type="submit">Sign out</button></form>
+</header>
+<main class="booking-page">
+    <h1>Reception payment and completion</h1>
+    <p class="notice">School project: these payments are simulated. No real money is charged and no card details are needed.</p>
+    <p class="notice" role="status" th:if="${receptionMessage != null}" th:text="${receptionMessage}"></p>
+    <section class="service-card">
+        <p>Reservation <strong th:text="${appointment.id}"></strong></p>
+        <h2 th:text="${appointment.serviceName}"></h2>
+        <p>With <span th:text="${appointment.professionalName}"></span></p>
+        <p>Customer: <span th:text="${appointment.customerName}"></span></p>
+        <p>Email: <span th:text="${appointment.email}"></span></p>
+        <p>Starts <span th:text="${#temporals.format(appointment.startTime.atZone(displayZone), 'dd MMM yyyy, HH:mm')}"></span></p>
+        <p>Ends <span th:text="${#temporals.format(appointment.endTime.atZone(displayZone), 'dd MMM yyyy, HH:mm')}"></span> (Dublin time)</p>
+        <p th:switch="${appointment.status.name()}">
+            <strong th:case="'PENDING_PAYMENT'">Awaiting deposit</strong>
+            <strong th:case="'CONFIRMED'">Confirmed</strong>
+            <strong th:case="'COMPLETED'">Completed</strong>
+            <strong th:case="'CANCELLED'">Cancelled</strong>
+            <strong th:case="'EXPIRED'">Expired</strong>
+        </p>
+        <div th:if="${appointment.bookedPrice != null}">
+            <p>Saved price: €<span th:text="${#numbers.formatDecimal(appointment.bookedPrice, 1, 2)}"></span></p>
+            <p>Saved deposit: €<span th:text="${#numbers.formatDecimal(appointment.depositAmount, 1, 2)}"></span></p>
+        </div>
+        <p th:if="${appointment.remainingBalance != null}"><strong>Remaining balance:
+            €<span th:text="${#numbers.formatDecimal(appointment.remainingBalance, 1, 2)}"></span></strong></p>
+        <p th:text="${appointment.receptionExplanation}"></p>
+    </section>
+
+    <section class="service-card" th:if="${appointment.receptionPaymentReference != null and appointment.receptionAmount != null
+        and appointment.receptionPaymentMethod != null and appointment.receptionPaidAt != null
+        and appointment.receptionStaffName != null}">
+        <h2>Recorded demo reception payment</h2>
+        <p>Amount: €<span th:text="${#numbers.formatDecimal(appointment.receptionAmount, 1, 2)}"></span></p>
+        <p>Method: <span th:text="${appointment.receptionPaymentMethod.displayName}"></span></p>
+        <p>Reference: <span th:text="${appointment.receptionPaymentReference}"></span></p>
+        <p>Recorded on <span th:text="${#temporals.format(appointment.receptionPaidAt.atZone(displayZone), 'dd MMM yyyy, HH:mm:ss')}"></span></p>
+        <p>Recorded by <span th:text="${appointment.receptionStaffName}"></span></p>
+        <p>No real money was transferred.</p>
+    </section>
+
+    <form class="booking-form" method="post" th:if="${appointment.canRecordReceptionPayment}"
+          th:action="@{/staff/appointments/{id}/reception-payment(id=${appointment.id})}">
+        <h2>Record the remaining demo payment</h2>
+        <input type="hidden" name="expectedAmount" th:value="${appointment.remainingBalance.toPlainString()}">
+        <label for="method">Payment method</label>
+        <select id="method" name="method" required>
+            <option value="">Choose a method</option>
+            <option th:each="method : ${methods}" th:value="${method.name()}" th:text="${method.displayName}"></option>
+        </select>
+        <p>The full remaining balance shown above will be recorded.</p>
+        <button class="button" type="submit">Record simulated payment</button>
+    </form>
+
+    <form method="post" th:if="${appointment.canComplete}"
+          th:action="@{/staff/appointments/{id}/complete(id=${appointment.id})}">
+        <p>Confirm that the treatment has finished and the appointment should be recorded as completed.</p>
+        <button class="button" type="submit">Mark appointment completed</button>
+    </form>
+    <section th:if="${appointment.completedAt != null}">
+        <h2>Completion recorded</h2>
+        <p>Completed on <span th:text="${#temporals.format(appointment.completedAt.atZone(displayZone), 'dd MMM yyyy, HH:mm:ss')}"></span></p>
+        <p>Recorded by <span th:text="${appointment.completedStaffName}"></span></p>
+    </section>
+    <p><a th:href="@{/staff/appointments}">Back to reception appointments</a></p>
+</main>
+<footer><p>Crystal Beauty · School project demonstration</p></footer>
+</body>
+</html>

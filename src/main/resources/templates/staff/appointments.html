@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reception Appointments | Crystal Beauty</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
+    <form th:action="@{/logout}" method="post"><button class="button" type="submit">Sign out</button></form>
+</header>
+<main>
+    <section class="introduction">
+        <h1>Reception appointments</h1>
+        <p>Appointment times are shown in Dublin local time. Newest appointment dates appear first.</p>
+    </section>
+    <p class="notice">School project: all payment and refund amounts are simulated.</p>
+    <p class="empty-state" th:if="${appointments.empty}">There are no appointments yet.</p>
+    <section class="service-grid" aria-label="Reception appointments">
+        <article class="service-card" th:each="a : ${appointments.content}">
+            <p>Reference <strong th:text="${a.id}"></strong></p>
+            <h2 th:text="${a.serviceName}"></h2>
+            <p>With <span th:text="${a.professionalName}"></span></p>
+            <p>Customer: <span th:text="${a.customerName}"></span></p>
+            <p>Email: <span th:text="${a.email}"></span></p>
+            <p>Starts <span th:text="${#temporals.format(a.startTime.atZone(displayZone), 'dd MMM yyyy, HH:mm')}"></span></p>
+            <p>Ends <span th:text="${#temporals.format(a.endTime.atZone(displayZone), 'dd MMM yyyy, HH:mm')}"></span></p>
+            <p th:switch="${a.status.name()}">
+                <strong th:case="'PENDING_PAYMENT'">Awaiting deposit</strong>
+                <strong th:case="'CONFIRMED'">Confirmed</strong>
+                <strong th:case="'COMPLETED'">Completed</strong>
+                <strong th:case="'CANCELLED'">Cancelled</strong>
+                <strong th:case="'EXPIRED'">Expired</strong>
+            </p>
+            <div th:if="${a.bookedPrice != null}">
+                <p>Saved price: €<span th:text="${#numbers.formatDecimal(a.bookedPrice, 1, 2)}"></span></p>
+                <p>Deposit amount: €<span th:text="${#numbers.formatDecimal(a.depositAmount, 1, 2)}"></span></p>
+            </div>
+            <p th:if="${a.bookedPrice == null}">This appointment predates saved pricing. Check its payment record separately.</p>
+            <div th:if="${a.depositStatus != null}" th:switch="${a.depositStatus.name()}">
+                <p th:case="'UNPAID'">Deposit unpaid.</p>
+                <p th:case="'PAID'">Demo deposit paid.</p>
+                <p th:case="'REFUNDED'">Demo deposit refunded.</p>
+                <p th:case="'REFUND_PENDING'">Deposit refund pending review.</p>
+                <p th:case="'REFUND_FAILED'">Deposit refund needs attention.</p>
+            </div>
+            <p th:if="${a.refundAmount != null}">Recorded demo refund:
+                €<span th:text="${#numbers.formatDecimal(a.refundAmount, 1, 2)}"></span></p>
+            <p th:if="${a.status.name() == 'CANCELLED'}">No further balance is due.</p>
+            <p th:if="${a.status.name() == 'CONFIRMED' and a.depositStatus != null
+                and a.depositStatus.name() == 'PAID' and a.remainingBalance != null}">Remaining balance at reception:
+                €<span th:text="${#numbers.formatDecimal(a.remainingBalance, 1, 2)}"></span></p>
+            <p th:if="${a.receptionPaymentReference != null and a.receptionAmount != null and a.receptionPaymentMethod != null}">Demo reception payment recorded:
+                €<span th:text="${#numbers.formatDecimal(a.receptionAmount, 1, 2)}"></span>
+                (<span th:text="${a.receptionPaymentMethod.displayName}"></span>).</p>
+            <p th:if="${a.completedAt != null}">Completion recorded on
+                <span th:text="${#temporals.format(a.completedAt.atZone(displayZone), 'dd MMM yyyy, HH:mm')}"></span>.</p>
+            <p><a class="button" th:href="@{/staff/appointments/{id}(id=${a.id})}">Open reception details</a></p>
+        </article>
+    </section>
+    <nav aria-label="Appointment pages">
+        <a th:if="${appointments.hasPrevious()}" th:href="@{/staff/appointments(page=${appointments.number - 1})}">Previous</a>
+        <span th:text="${'Page ' + (appointments.number + 1)}"></span>
+        <a th:if="${appointments.hasNext()}" th:href="@{/staff/appointments(page=${appointments.number + 1})}">Next</a>
+    </nav>
+</main>
+<footer><p>Crystal Beauty · School project demonstration</p></footer>
+</body>
+</html>

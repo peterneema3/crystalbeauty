@@ -19,14 +19,26 @@ public class CustomerAccount {
     @Column(nullable = false)
     private String passwordHash;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private AccountRole role = AccountRole.CUSTOMER;
+
+    @Column(nullable = false)
+    private boolean enabled = true;
+
     protected CustomerAccount() {
     }
 
     public CustomerAccount(
             String name, String email, String passwordHash) {
+        this(name, email, passwordHash, AccountRole.CUSTOMER);
+    }
+
+    public CustomerAccount(String name, String email, String passwordHash, AccountRole role) {
         this.name = name;
         this.email = email;
         this.passwordHash = passwordHash;
+        this.role = role;
     }
 
     public Long getId() {
@@ -43,5 +55,17 @@ public class CustomerAccount {
 
     public String getPasswordHash() {
         return passwordHash;
+    }
+
+    public AccountRole getRole() {
+        return role;
+    }
+
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
     }
 }

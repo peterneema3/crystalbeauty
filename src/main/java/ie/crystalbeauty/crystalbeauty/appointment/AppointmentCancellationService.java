@@ -84,6 +84,9 @@ public class AppointmentCancellationService {
     }
 
     private CancellationPreview quote(Appointment a, Instant now) {
+        if (a.hasReceptionPaymentData()) {
+            throw new IllegalArgumentException("A reception payment is already recorded. Please contact reception to review this appointment.");
+        }
         if (!a.getStartTime().isAfter(now)) {
             throw new IllegalArgumentException(
                     "Appointments that have started cannot be cancelled online.");

@@ -38,6 +38,8 @@ public class SecurityConfig {
                                 "/register"
                         ).permitAll()
                         .requestMatchers(HttpMethod.POST, "/register").permitAll()
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/staff/**").hasAnyRole("STAFF", "ADMIN")
                         .requestMatchers("/appointments/**").hasRole("CUSTOMER")
                         .anyRequest().denyAll()
                 )

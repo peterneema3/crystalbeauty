@@ -3,6 +3,7 @@ package ie.crystalbeauty.crystalbeauty.appointment;
 import ie.crystalbeauty.crystalbeauty.account.CustomerAccount;
 import ie.crystalbeauty.crystalbeauty.beautyservice.BeautyService;
 import ie.crystalbeauty.crystalbeauty.payment.DepositStatus;
+import ie.crystalbeauty.crystalbeauty.payment.ReceptionPaymentMethod;
 import ie.crystalbeauty.crystalbeauty.professional.Professional;
 import jakarta.persistence.*;
 
@@ -74,6 +75,28 @@ public class Appointment {
 
     @Column(precision = 10, scale = 2)
     private BigDecimal refundAmount;
+
+    @Column(precision = 10, scale = 2)
+    private BigDecimal receptionAmount;
+
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private ReceptionPaymentMethod receptionPaymentMethod;
+
+    @Column(unique = true)
+    private String receptionPaymentReference;
+
+    private Instant receptionPaidAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "reception_paid_by_id")
+    private CustomerAccount receptionPaidBy;
+
+    private Instant completedAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "completed_by_id")
+    private CustomerAccount completedBy;
 
     public Appointment() {
     }
@@ -243,8 +266,31 @@ public class Appointment {
             return null;
         }
 
-        return depositStatus == DepositStatus.PAID
-                ? bookedPrice.subtract(depositAmount)
-                : bookedPrice;
+        BigDecimal balance = bookedPrice;
+        if (depositStatus == DepositStatus.PAID) {
+            if (depositAmount == null) return null;
+            balance = balance.subtract(depositAmount);
+        }
+        return receptionAmount == null ? balance : balance.subtract(receptionAmount);
+    }
+
+    public BigDecimal getReceptionAmount() { return receptionAmount; }
+    public void setReceptionAmount(BigDecimal amount) { this.receptionAmount = amount; }
+    public ReceptionPaymentMethod getReceptionPaymentMethod() { return receptionPaymentMethod; }
+    public void setReceptionPaymentMethod(ReceptionPaymentMethod method) { this.receptionPaymentMethod = method; }
+    public String getReceptionPaymentReference() { return receptionPaymentReference; }
+    public void setReceptionPaymentReference(String reference) { this.receptionPaymentReference = reference; }
+    public Instant getReceptionPaidAt() { return receptionPaidAt; }
+    public void setReceptionPaidAt(Instant paidAt) { this.receptionPaidAt = paidAt; }
+    public CustomerAccount getReceptionPaidBy() { return receptionPaidBy; }
+    public void setReceptionPaidBy(CustomerAccount account) { this.receptionPaidBy = account; }
+    public Instant getCompletedAt() { return completedAt; }
+    public void setCompletedAt(Instant completedAt) { this.completedAt = completedAt; }
+    public CustomerAccount getCompletedBy() { return completedBy; }
+    public void setCompletedBy(CustomerAccount account) { this.completedBy = account; }
+
+    public boolean hasReceptionPaymentData() {
+        return receptionAmount != null || receptionPaymentMethod != null
+                || receptionPaymentReference != null || receptionPaidAt != null || receptionPaidBy != null;
     }
 }
