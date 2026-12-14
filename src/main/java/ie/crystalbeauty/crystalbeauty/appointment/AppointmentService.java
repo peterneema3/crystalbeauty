@@ -68,6 +68,12 @@ public class AppointmentService {
                         new IllegalArgumentException(
                                 "This professional is unavailable."));
 
+        // Deletion uses the same professional lock. Recheck after waiting for it.
+        if (!beautyServiceRepository.existsById(serviceId)) {
+            throw new IllegalArgumentException(
+                    "This treatment is no longer available. Please choose another.");
+        }
+
         Instant now = Instant.now();
 
         LocalDateTime requestedTime = LocalDateTime.of(

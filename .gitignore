@@ -31,3 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Local secrets, database backups and generated submission archives
+.env
+.env.*
+!.env.example
+*.backup
+crystalbeauty-submission-*.zip

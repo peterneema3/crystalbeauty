@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage Treatments | Crystal Beauty</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
+    <a th:href="@{/admin/users}">Manage accounts</a>
+    <a th:href="@{/staff/appointments}">Reception appointments</a>
+    <form th:action="@{/logout}" method="post"><button class="button" type="submit">Sign out</button></form>
+</header>
+<main>
+    <section class="introduction">
+        <h1>Manage treatments</h1>
+        <p>Only unused treatments can be deleted. Every treatment with appointment history is protected.</p>
+    </section>
+    <p class="notice" role="status" th:if="${treatmentMessage != null}" th:text="${treatmentMessage}"></p>
+    <p th:if="${treatments.empty}">There are no treatments.</p>
+    <section class="service-grid" aria-label="Treatments">
+        <article class="service-card" th:each="treatment : ${treatments.content}">
+            <p>Reference <span th:text="${treatment.id}"></span></p>
+            <h2 th:text="${treatment.name}"></h2>
+            <p>With <span th:text="${treatment.professionalName}"></span></p>
+            <p><span th:text="${treatment.durationMinutes}"></span> minutes</p>
+            <p>€<span th:text="${#numbers.formatDecimal(treatment.price, 1, 2)}"></span></p>
+            <p>Appointments using this treatment: <span th:text="${treatment.appointmentCount}"></span></p>
+            <p th:if="${treatment.appointmentCount > 0}">Protected: appointment history exists.</p>
+            <a class="button" th:if="${treatment.appointmentCount == 0}"
+               th:href="@{/admin/treatments/{id}/delete(id=${treatment.id})}">Review deletion</a>
+        </article>
+    </section>
+    <nav aria-label="Treatment pages">
+        <a th:if="${treatments.hasPrevious()}" th:href="@{/admin/treatments(page=${treatments.number - 1})}">Previous</a>
+        <span th:text="${'Page ' + (treatments.number + 1)}"></span>
+        <a th:if="${treatments.hasNext()}" th:href="@{/admin/treatments(page=${treatments.number + 1})}">Next</a>
+    </nav>
+</main>
+<footer><p>Crystal Beauty · School project demonstration</p></footer>
+</body>
+</html>

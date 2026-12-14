@@ -42,6 +42,8 @@ public interface AppointmentRepository
     List<Appointment> findByCustomerAccount_EmailOrderByStartTimeDesc(
             String email);
 
+    long countByBeautyService_Id(Long serviceId);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select a from Appointment a where a.id = :id")
     Optional<Appointment> findForPayment(@Param("id") Long id);

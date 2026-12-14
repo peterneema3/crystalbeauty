@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Delete Treatment | Crystal Beauty</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="site-header"><a class="brand" th:href="@{/services}">Crystal Beauty</a><a th:href="@{/admin/treatments}">Manage treatments</a></header>
+<main class="booking-page">
+    <h1>Delete unused treatment</h1>
+    <section class="service-card">
+        <h2 th:text="${treatment.name}"></h2>
+        <p>Reference <span th:text="${treatment.id}"></span></p>
+        <p>Professional: <span th:text="${treatment.professionalName}"></span></p>
+        <p>Price: €<span th:text="${#numbers.formatDecimal(treatment.price, 1, 2)}"></span></p>
+        <p>Appointments using this treatment: <span th:text="${treatment.appointmentCount}"></span></p>
+    </section>
+    <p th:if="${treatment.appointmentCount > 0}" class="notice">This treatment has appointment history and cannot be deleted.</p>
+    <form method="post" th:if="${treatment.appointmentCount == 0}"
+          th:action="@{/admin/treatments/{id}/delete(id=${treatment.id})}">
+        <p>Deleting this unused treatment permanently removes it from the catalogue.</p>
+        <p><label><input type="checkbox" name="confirmed" value="true" required> I confirm that I want to delete this unused treatment.</label></p>
+        <button class="button" type="submit">Delete treatment</button>
+    </form>
+    <p><a th:href="@{/admin/treatments}">Keep treatment and return</a></p>
+</main>
+</body>
+</html>
