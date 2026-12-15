@@ -5,15 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Manage Treatments | Crystal Beauty</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/site.js}"></script>
 </head>
 <body>
-<header class="site-header">
-    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
-    <a th:href="@{/admin/users}">Manage accounts</a>
-    <a th:href="@{/staff/appointments}">Reception appointments</a>
-    <form th:action="@{/logout}" method="post"><button class="button" type="submit">Sign out</button></form>
-</header>
-<main>
+<header th:replace="~{fragments/site :: header('services')}"></header>
+<main id="main-content">
     <section class="introduction">
         <h1>Manage treatments</h1>
         <p>Only unused treatments can be deleted. Every treatment with appointment history is protected.</p>
@@ -39,6 +35,6 @@
         <a th:if="${treatments.hasNext()}" th:href="@{/admin/treatments(page=${treatments.number + 1})}">Next</a>
     </nav>
 </main>
-<footer><p>Crystal Beauty · School project demonstration</p></footer>
+<footer th:replace="~{fragments/site :: footer}"></footer>
 </body>
 </html>

@@ -5,22 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>My Appointments | Crystal Beauty</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/site.js}"></script>
 </head>
 <body>
 
-<header class="site-header">
-    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
+<header th:replace="~{fragments/site :: header('services')}"></header>
 
-    <nav aria-label="Account navigation">
-        <a th:href="@{/services}">Browse services</a>
-
-        <form th:action="@{/logout}" method="post">
-            <button class="button" type="submit">Sign out</button>
-        </form>
-    </nav>
-</header>
-
-<main>
+<main id="main-content">
     <section class="introduction">
         <h1>My appointments</h1>
         <p>Appointment times are shown in Dublin local time.</p>
@@ -252,9 +243,7 @@
     </section>
 </main>
 
-<footer>
-    <p>Crystal Beauty · Arnotts, Henry Street, Dublin</p>
-</footer>
+<footer th:replace="~{fragments/site :: footer}"></footer>
 
 </body>
 </html>

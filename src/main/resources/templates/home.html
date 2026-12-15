@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Discover Crystal Beauty at Arnotts, Henry Street, Dublin. Explore makeup, lashes, skin, brows and filler appointments.">
+    <title>Crystal Beauty | A moment for you</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/site.js}"></script>
+</head>
+<body>
+<header th:replace="~{fragments/site :: header('home')}"></header>
+<main id="main-content" class="home-page">
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow">BEAUTY, IN THE HEART OF DUBLIN</p>
+            <h1>A little time,<br>just <em>for you.</em></h1>
+            <p>From your everyday finishing touch to your next occasion. Find your moment at Crystal Beauty.</p>
+            <div class="hero-actions"><a class="button" th:href="@{/services}">Explore treatments <span aria-hidden="true">↗</span></a><a class="understated-link" th:href="@{/#studio}">Get to know us</a></div>
+            <p class="hero-location">ARNOTTS · HENRY STREET · DUBLIN</p>
+        </div>
+        <figure class="hero-photo"><img th:src="@{/images/makeup-1.jpg}" alt="Colourful eye makeup and a softly finished complexion" width="900" height="1100" fetchpriority="high"><figcaption>The makeup edit <span aria-hidden="true">✧</span></figcaption></figure>
+        <div class="hero-seal" aria-hidden="true">YOUR TIME.<br>YOUR BEAUTY.</div>
+    </section>
+    <section class="home-section" aria-labelledby="treatments-heading">
+        <div class="section-heading"><div><p class="eyebrow">FIND YOUR FINISHING TOUCH</p><h2 id="treatments-heading">The beauty edit.</h2></div><a class="understated-link" th:href="@{/services}">View all treatments ↗</a></div>
+        <div class="category-tiles">
+            <a class="category-tile" th:href="@{/services#makeup}"><img th:src="@{/images/makeup-2.jpg}" alt="Defined eye makeup and blush" loading="lazy" width="600" height="800"><h3>Makeup <span aria-hidden="true">↗</span></h3></a>
+            <a class="category-tile" th:href="@{/services#lashes}"><img th:src="@{/images/lashes-1.jpg}" alt="Close-up of a full lash look" loading="lazy" width="600" height="800"><h3>Lashes <span aria-hidden="true">↗</span></h3></a>
+            <a class="category-tile" th:href="@{/services#skin}"><img th:src="@{/images/skin-2.jpg}" alt="Facial treatment in progress" loading="lazy" width="600" height="800"><h3>Skin & facials <span aria-hidden="true">↗</span></h3></a>
+            <a class="category-tile" th:href="@{/services#brows}"><img th:src="@{/images/brows.jpg}" alt="Close-up of shaped brows" loading="lazy" width="600" height="800"><h3>Brows <span aria-hidden="true">↗</span></h3></a>
+            <a class="category-tile" th:href="@{/services#fillers}"><img th:src="@{/images/fillers.jpg}" alt="Lip filler treatment example" loading="lazy" width="600" height="800"><h3>Fillers <span aria-hidden="true">↗</span></h3></a>
+        </div>
+    </section>
+    <section id="studio" class="studio-section">
+        <div class="studio-images"><img class="studio-main" th:src="@{/images/skin-1.jpg}" alt="Facial treatment inspiration" loading="lazy" width="600" height="750"><img class="studio-detail" th:src="@{/images/lashes-2.jpg}" alt="Lash detail" loading="lazy" width="500" height="650"></div>
+        <div class="studio-copy"><p class="eyebrow">WELCOME TO CRYSTAL BEAUTY</p><h2>Your beauty.<br><em>Your moment.</em></h2><p>Set aside a little time for yourself at Arnotts, Henry Street. Explore makeup, skin, brows and lashes with Neema Peter, Nicole and Keys.</p><p>Find your treatment, see the price and choose an available time online. Your appointments stay together in your account.</p><a class="understated-link" th:href="@{/services}">Find your treatment ↗</a></div>
+    </section>
+    <section class="visit-steps home-section" aria-labelledby="steps-heading">
+        <div class="section-heading"><div><p class="eyebrow">A FEW SIMPLE STEPS</p><h2 id="steps-heading">Make time for you.</h2></div><p>From your first browse<br>to your next visit.</p></div>
+        <ol class="steps-grid">
+            <li><span class="step-number">01</span><h3>Find your treatment</h3><p>Explore the menu, view prices and sign in or create your customer account.</p></li>
+            <li><span class="step-number">02</span><h3>Reserve your moment</h3><p>Choose an available time. Complete the 25% demo deposit within your 15-minute reservation hold.</p></li>
+            <li><span class="step-number">03</span><h3>Enjoy your visit</h3><p>See your confirmation in My appointments. The remaining balance is recorded at reception.</p></li>
+        </ol>
+        <p class="demo-note">School project: checkout, reception payments and refunds are demonstrations. No real money is transferred.</p>
+    </section>
+    <section id="team" class="team-section home-section" aria-labelledby="team-heading">
+        <div class="section-heading"><div><p class="eyebrow">THE PEOPLE AT CRYSTAL BEAUTY</p><h2 id="team-heading">Meet your team.</h2></div><a class="understated-link" th:href="@{/services}">Explore their treatments ↗</a></div>
+        <div class="team-grid"><article><span class="team-initial" aria-hidden="true">NP</span><h3>Neema Peter</h3></article><article><span class="team-initial" aria-hidden="true">N</span><h3>Nicole</h3></article><article><span class="team-initial" aria-hidden="true">K</span><h3>Keys</h3></article></div>
+    </section>
+    <section id="visit" class="visit-panel"><div><p class="eyebrow">WE'LL SEE YOU IN DUBLIN</p><h2>Your next visit<br>starts <em>here.</em></h2><a class="button light" th:href="@{/services}">Choose your treatment ↗</a></div><div class="visit-details"><h3>Find Crystal Beauty</h3><address>Arnotts, Henry Street<br>Dublin, Ireland</address><h3>Opening hours</h3><p>Wednesday–Sunday<br>08:00–19:00</p><p>Out-of-hours bridal and editorial/photoshoot appointments with Neema require at least 21 days' notice.</p><a th:href="@{/services#booking-information}">Read our booking & cancellation information</a></div></section>
+</main>
+<footer th:replace="~{fragments/site :: footer}"></footer>
+</body>
+</html>

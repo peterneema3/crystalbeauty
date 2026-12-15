@@ -2,142 +2,94 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
-
-    <title>Our Services | Crystal Beauty</title>
-
-    <link rel="stylesheet"
-          th:href="@{/css/style.css}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Treatments & Booking | Crystal Beauty</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/site.js}"></script>
 </head>
 <body>
-
-<header class="site-header">
-
-    <a class="brand"
-       th:href="@{/services}">
-        Crystal Beauty
-    </a>
-
-    <span>
-        Arnotts, Henry Street, Dublin
-    </span>
-
-    <a th:if="${!signedIn}" th:href="@{/register}">
-        Register
-    </a>
-
-    <a th:if="${!signedIn}" th:href="@{/login}">
-        Sign in
-    </a>
-
-    <form th:if="${signedIn}" th:action="@{/logout}"
-          method="post">
-
-        <button class="button"
-                type="submit">
-            Sign out
-        </button>
-
-    </form>
-
-    <a th:if="${customer}" th:href="@{/appointments/mine}">
-        My appointments
-    </a>
-
-    <a th:if="${staff}" th:href="@{/staff/appointments}">Reception appointments</a>
-    <a th:if="${admin}" th:href="@{/admin/users}">Manage accounts</a>
-    <a th:if="${admin}" th:href="@{/admin/treatments}">Manage treatments</a>
-
-</header>
-
-<main>
-
-    <section class="introduction">
-
-        <p class="eyebrow">
-            Makeup · Skin · Brows · Lashes
-        </p>
-
-        <h1>
-            Find your next treatment
-        </h1>
-
-        <p>
-            Explore treatments with Neema Peter, Nicole and Keys.
-            Open Wednesday to Sunday, 08:00–19:00.
-        </p>
-
+<header th:replace="~{fragments/site :: header('services')}"></header>
+<main id="main-content">
+    <section class="introduction catalogue-intro">
+        <div class="catalogue-intro-copy">
+            <p class="eyebrow">THE TREATMENT EDIT</p>
+            <h1>Find your next<br><em>beauty moment.</em></h1>
+            <p>Explore treatments with Neema Peter, Nicole and Keys.<br>Choose your treatment, then find a time that suits you.</p>
+        </div>
+        <figure class="catalogue-intro-photo">
+            <img th:src="@{/images/makeup-1.jpg}" alt="Colourful eye makeup and a softly finished complexion"
+                 width="1170" height="1488" fetchpriority="high">
+            <figcaption>The makeup edit</figcaption>
+        </figure>
     </section>
+    <nav class="category-nav" aria-label="Treatment categories">
+        <a th:each="category : ${categories}" th:href="${'#' + category.id}" th:text="${category.name}"></a>
+    </nav>
+    <p class="notice" role="status" th:if="${bookingMessage != null}" th:text="${bookingMessage}"></p>
+    <p class="notice">School demonstration: all payments and refunds are simulated.</p>
+    <div class="empty-state" th:if="${#lists.isEmpty(services)}">No services are available at the moment.</div>
+    <section class="treatment-category" th:each="category : ${categories}" th:id="${category.id}" th:attr="aria-label=${category.name}">
+        <div class="category-heading">
+            <div class="category-copy"><p class="eyebrow">CRYSTAL BEAUTY</p><h2 th:text="${category.name}"></h2><p th:text="${category.description}"></p></div>
+            <div class="category-gallery">
+                <img th:src="@{/images/{file}(file=${category.image})}" th:alt="${category.name + ' treatment inspiration'}" loading="lazy" width="600" height="750">
+                <img th:if="${category.secondImage != null}" th:src="@{/images/{file}(file=${category.secondImage})}" th:alt="${category.name + ' detail'}" loading="lazy" width="600" height="750">
+            </div>
+        </div>
+        <p class="empty-state" th:if="${#lists.isEmpty(category.services)}">No treatments in this category are currently available to book.</p>
+        <div class="service-grid" th:unless="${#lists.isEmpty(category.services)}">
+            <article class="service-card"
+                     th:each="service : ${category.services}">
 
-    <p class="notice"
-       role="status"
-       th:if="${bookingMessage != null}"
-       th:text="${bookingMessage}">
-        Reservation message
-    </p>
+                <p class="professional"
+                   th:text="${service.professional.name}">
+                    Professional
+                </p>
 
-    <div class="empty-state"
-         th:if="${#lists.isEmpty(services)}">
-        No services are available at the moment.
-    </div>
+                <h2 th:text="${service.name}">
+                    Service name
+                </h2>
 
-    <section class="service-grid"
-             aria-label="Beauty services">
-
-        <article class="service-card"
-                 th:each="service : ${services}">
-
-            <p class="professional"
-               th:text="${service.professional.name}">
-                Professional
-            </p>
-
-            <h2 th:text="${service.name}">
-                Service name
-            </h2>
-
-            <p class="duration">
+                <p class="duration">
 
                 <span th:text="${service.durationMinutes}">
                     90
                 </span>
 
-                minutes
-            </p>
+                    minutes
+                </p>
 
-            <p class="price">
+                <p class="price">
 
-                €<span th:text="${#numbers.formatDecimal(
+                    €<span th:text="${#numbers.formatDecimal(
                     service.price, 1, 2)}">
                     150.00
                 </span>
 
-            </p>
+                </p>
 
-            <p class="returning-price"
-               th:if="${service.returningCustomerPrice != null}">
+                <p class="returning-price"
+                   th:if="${service.returningCustomerPrice != null}">
 
-                Returning customer price
+                    Returning customer price
 
-                €<span th:text="${#numbers.formatDecimal(
+                    €<span th:text="${#numbers.formatDecimal(
                     service.returningCustomerPrice, 1, 2)}">
                     200.00
                 </span>
 
-            </p>
+                </p>
 
-            <a class="button" th:if="${!signedIn or customer}"
-               th:href="@{/appointments/new(
+                <a class="button" th:if="${!signedIn or customer}"
+                   th:href="@{/appointments/new(
                    serviceId=${service.id})}">
-                Book appointment
-            </a>
+                    Book appointment
+                </a>
 
-        </article>
-
+            </article>
+        </div>
     </section>
-
-    <aside class="booking-information">
+    <aside id="booking-information" class="booking-information">
 
         <h2>Before you book</h2>
 
@@ -167,14 +119,7 @@
         </p>
 
     </aside>
-
 </main>
-
-<footer>
-    <p>
-        Crystal Beauty · Arnotts, Henry Street, Dublin
-    </p>
-</footer>
-
+<footer th:replace="~{fragments/site :: footer}"></footer>
 </body>
 </html>

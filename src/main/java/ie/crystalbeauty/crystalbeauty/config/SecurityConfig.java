@@ -33,6 +33,8 @@ public class SecurityConfig {
                                 "/api/services",
                                 "/api/professionals",
                                 "/css/**",
+                                "/images/**",
+                                "/js/**",
                                 "/favicon.ico",
                                 "/login",
                                 "/register"

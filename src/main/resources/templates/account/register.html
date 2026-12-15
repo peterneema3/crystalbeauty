@@ -5,59 +5,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Create an Account | Crystal Beauty</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/site.js}"></script>
 </head>
 <body>
 
-<header class="site-header">
-    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
-</header>
+<header th:replace="~{fragments/site :: header('account')}"></header>
 
-<main class="booking-page">
-    <h1>Create an account</h1>
+<main id="main-content" class="auth-page">
+    <aside class="auth-story"><p class="eyebrow">YOUR CRYSTAL BEAUTY MOMENT</p><h2>A little time,<br>just for you.</h2><p>Makeup, skin, brows and lashes in the heart of Dublin.</p><img th:src="@{/images/makeup-2.jpg}" alt="Makeup inspiration with a softly defined eye look" width="900" height="1100"></aside>
+    <section class="auth-panel">
+        <h1>Create an account</h1>
 
-    <form class="booking-form"
-          th:action="@{/register}"
-          th:object="${registrationForm}"
-          method="post">
+        <form class="booking-form"
+              th:action="@{/register}"
+              th:object="${registrationForm}"
+              method="post">
 
-        <div class="field-error" role="alert"
-             th:if="${#fields.hasGlobalErrors()}">
-            <p th:each="error : ${#fields.globalErrors()}"
-               th:text="${error}"></p>
-        </div>
+            <div class="field-error" role="alert"
+                 th:if="${#fields.hasGlobalErrors()}">
+                <p th:each="error : ${#fields.globalErrors()}"
+                   th:text="${error}"></p>
+            </div>
 
-        <label for="name">Full name</label>
-        <input id="name" type="text"
-               th:field="*{name}"
-               maxlength="100"
-               autocomplete="name" required>
-        <p class="field-error" th:errors="*{name}"></p>
+            <label for="name">Full name</label>
+            <input id="name" type="text"
+                   th:field="*{name}"
+                   maxlength="100"
+                   autocomplete="name" required>
+            <p class="field-error" th:errors="*{name}"></p>
 
-        <label for="email">Email address</label>
-        <input id="email" type="email"
-               th:field="*{email}"
-               maxlength="254"
-               autocomplete="email" required>
-        <p class="field-error" th:errors="*{email}"></p>
+            <label for="email">Email address</label>
+            <input id="email" type="email"
+                   th:field="*{email}"
+                   maxlength="254"
+                   autocomplete="email" required>
+            <p class="field-error" th:errors="*{email}"></p>
 
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password"
-               minlength="12" maxlength="128"
-               autocomplete="new-password" required>
-        <p>Use between 12 and 128 characters.</p>
-        <p class="field-error" th:errors="*{password}"></p>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password"
+                   minlength="12" maxlength="128"
+                   autocomplete="new-password" required>
+            <p>Use between 12 and 128 characters.</p>
+            <p class="field-error" th:errors="*{password}"></p>
 
-        <label for="confirmPassword">Confirm password</label>
-        <input id="confirmPassword" name="confirmPassword"
-               type="password"
-               autocomplete="new-password" required>
-        <p class="field-error" th:errors="*{confirmPassword}"></p>
+            <label for="confirmPassword">Confirm password</label>
+            <input id="confirmPassword" name="confirmPassword"
+                   type="password"
+                   autocomplete="new-password" required>
+            <p class="field-error" th:errors="*{confirmPassword}"></p>
 
-        <button class="button" type="submit">Create account</button>
+            <button class="button" type="submit">Create account</button>
 
-        <a th:href="@{/login}">Already registered? Sign in</a>
-    </form>
+            <a th:href="@{/login}">Already registered? Sign in</a>
+        </form>
+    </section>
 </main>
 
+<footer th:replace="~{fragments/site :: footer}"></footer>
 </body>
 </html>

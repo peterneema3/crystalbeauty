@@ -9,19 +9,13 @@
 
     <link rel="stylesheet"
           th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/site.js}"></script>
 </head>
 <body>
 
-<header class="site-header">
-    <a class="brand"
-       th:href="@{/services}">
-        Crystal Beauty
-    </a>
+<header th:replace="~{fragments/site :: header('services')}"></header>
 
-    <span>Arnotts, Henry Street, Dublin</span>
-</header>
-
-<main class="booking-page">
+<main id="main-content" class="booking-page">
 
     <h1>Book an appointment</h1>
 
@@ -205,11 +199,7 @@
 
 </main>
 
-<footer>
-    <p>
-        Crystal Beauty · Arnotts, Henry Street, Dublin
-    </p>
-</footer>
+<footer th:replace="~{fragments/site :: footer}"></footer>
 
 </body>
 </html>

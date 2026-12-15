@@ -5,47 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sign In | Crystal Beauty</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/site.js}"></script>
 </head>
 <body>
 
-<header class="site-header">
-    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
-</header>
+<header th:replace="~{fragments/site :: header('account')}"></header>
 
-<main class="booking-page">
-    <h1>Sign in</h1>
+<main id="main-content" class="auth-page">
+    <aside class="auth-story"><p class="eyebrow">YOUR CRYSTAL BEAUTY MOMENT</p><h2>A little time,<br>just for you.</h2><p>Makeup, skin, brows and lashes in the heart of Dublin.</p><img th:src="@{/images/makeup-2.jpg}" alt="Makeup inspiration with a softly defined eye look" width="900" height="1100"></aside>
+    <section class="auth-panel">
+        <h1>Sign in</h1>
 
-    <p class="notice" th:if="${param.registered != null}">
-        Your account has been created. Please sign in.
-    </p>
+        <p class="notice" th:if="${param.registered != null}">
+            Your account has been created. Please sign in.
+        </p>
 
-    <p class="notice" th:if="${param.logout != null}">
-        You have signed out.
-    </p>
+        <p class="notice" th:if="${param.logout != null}">
+            You have signed out.
+        </p>
 
-    <p class="field-error" role="alert"
-       th:if="${param.error != null}">
-        The email or password is incorrect.
-    </p>
+        <p class="field-error" role="alert"
+           th:if="${param.error != null}">
+            The email or password is incorrect.
+        </p>
 
-    <form class="booking-form"
-          th:action="@{/login}"
-          method="post">
+        <form class="booking-form"
+              th:action="@{/login}"
+              method="post">
 
-        <label for="username">Email address</label>
-        <input id="username" name="username" type="email"
-               autocomplete="username" required>
+            <label for="username">Email address</label>
+            <input id="username" name="username" type="email"
+                   autocomplete="username" required>
 
-        <label for="password">Password</label>
-        <input id="password" name="password" type="password"
-               autocomplete="current-password" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password"
+                   autocomplete="current-password" required>
 
-        <button class="button" type="submit">Sign in</button>
+            <button class="button" type="submit">Sign in</button>
 
-        <a th:href="@{/register}">Create an account</a>
-        <a th:href="@{/services}">Back to services</a>
-    </form>
+            <a th:href="@{/register}">Create an account</a>
+            <a th:href="@{/services}">Back to services</a>
+        </form>
+    </section>
 </main>
 
+<footer th:replace="~{fragments/site :: footer}"></footer>
 </body>
 </html>

@@ -5,14 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Reception Payment | Crystal Beauty</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/site.js}"></script>
 </head>
 <body>
-<header class="site-header">
-    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
-    <a th:href="@{/staff/appointments}">Reception appointments</a>
-    <form th:action="@{/logout}" method="post"><button class="button" type="submit">Sign out</button></form>
-</header>
-<main class="booking-page">
+<header th:replace="~{fragments/site :: header('services')}"></header>
+<main id="main-content" class="booking-page">
     <h1>Reception payment and completion</h1>
     <p class="notice">School project: these payments are simulated. No real money is charged and no card details are needed.</p>
     <p class="notice" role="status" th:if="${receptionMessage != null}" th:text="${receptionMessage}"></p>
@@ -77,6 +74,6 @@
     </section>
     <p><a th:href="@{/staff/appointments}">Back to reception appointments</a></p>
 </main>
-<footer><p>Crystal Beauty · School project demonstration</p></footer>
+<footer th:replace="~{fragments/site :: footer}"></footer>
 </body>
 </html>

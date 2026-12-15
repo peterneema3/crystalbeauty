@@ -5,15 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Manage Accounts | Crystal Beauty</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/site.js}"></script>
 </head>
 <body>
-<header class="site-header">
-    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
-    <a th:href="@{/staff/appointments}">Reception appointments</a>
-    <a th:href="@{/admin/treatments}">Manage treatments</a>
-    <form th:action="@{/logout}" method="post"><button class="button" type="submit">Sign out</button></form>
-</header>
-<main>
+<header th:replace="~{fragments/site :: header('services')}"></header>
+<main id="main-content">
     <section class="introduction">
         <h1>Manage accounts</h1>
         <p>Customers manage their own bookings. Staff can view reception appointments.
@@ -63,6 +59,6 @@
         <a th:if="${accounts.hasNext()}" th:href="@{/admin/users(page=${accounts.number + 1})}">Next</a>
     </nav>
 </main>
-<footer><p>Crystal Beauty · School project demonstration</p></footer>
+<footer th:replace="~{fragments/site :: footer}"></footer>
 </body>
 </html>

@@ -5,23 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Demo Checkout | Crystal Beauty</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <style>
-        .receipt { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
-        .receipt dt, .receipt dd { margin: 0; }
-        .receipt dd { text-align: right; }
-        .deposit-total { font-size: 1.3rem; font-weight: 700; }
-        .demo-actions { display: grid; gap: 12px; margin-top: 24px; }
-        .demo-actions .button { margin: 0; }
-        .secondary { background: #e6dcd3; color: #302821; }
-        .secondary:hover { background: #d7c7ba; }
-    </style>
+    <script defer th:src="@{/js/site.js}"></script>
 </head>
 <body>
-<header class="site-header">
-    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
-    <a th:href="@{/appointments/mine}">My appointments</a>
-</header>
-<main class="booking-page">
+<header th:replace="~{fragments/site :: header('services')}"></header>
+<main id="main-content" class="booking-page">
     <p class="eyebrow">SCHOOL PROJECT · DEMO PAYMENT</p>
     <h1>Pay your deposit</h1>
     <p class="notice">This is a simulated checkout. No real money is transferred.
@@ -74,6 +62,6 @@
     </div>
     <p><a th:href="@{/appointments/mine}">Back to My appointments</a></p>
 </main>
-<footer><p>Crystal Beauty · School project demonstration</p></footer>
+<footer th:replace="~{fragments/site :: footer}"></footer>
 </body>
 </html>

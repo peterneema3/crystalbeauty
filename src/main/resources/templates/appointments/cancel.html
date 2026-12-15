@@ -5,15 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Cancel Appointment | Crystal Beauty</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script defer th:src="@{/js/site.js}"></script>
 </head>
 <body>
 
-<header class="site-header">
-    <a class="brand" th:href="@{/services}">Crystal Beauty</a>
-    <a th:href="@{/appointments/mine}">My appointments</a>
-</header>
+<header th:replace="~{fragments/site :: header('services')}"></header>
 
-<main class="booking-page">
+<main id="main-content" class="booking-page">
     <h1>Cancel appointment</h1>
 
     <p class="notice">
@@ -103,9 +101,7 @@
     </p>
 </main>
 
-<footer>
-    <p>Crystal Beauty · School project demonstration</p>
-</footer>
+<footer th:replace="~{fragments/site :: footer}"></footer>
 
 </body>
 </html>

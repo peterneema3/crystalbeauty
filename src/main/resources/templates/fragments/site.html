@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header(activePage)" class="site-header">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="announcement">Arnotts, Henry Street, Dublin <span aria-hidden="true">·</span> Wednesday–Sunday, 08:00–19:00</div>
+    <div class="header-inner">
+        <a class="brand" th:href="@{/}" aria-label="Crystal Beauty home">
+            <span class="brand-mark"><img th:src="@{/images/crystal-beauty-logo.webp}" alt="" width="749" height="899"></span>
+            <span>Crystal Beauty<small>A moment for you.</small></span>
+        </a>
+        <nav class="primary-nav" aria-label="Main navigation">
+            <a th:href="@{/}" th:attr="aria-current=${activePage == 'home' ? 'page' : null}">Home</a>
+            <a th:href="@{/services}" th:attr="aria-current=${activePage == 'services' ? 'page' : null}">Treatments</a>
+            <a th:href="@{/#studio}">Our studio</a>
+            <a th:href="@{/#team}">Our team</a>
+            <a th:href="@{/#visit}">Visit us</a>
+        </nav>
+        <div class="header-account" th:if="${!signedIn}">
+            <a th:href="@{/login}">Sign in</a>
+            <a class="button compact" th:href="@{/services}">Book a visit <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="header-account" th:if="${signedIn}">
+            <a th:if="${customer}" th:href="@{/appointments/mine}">My appointments</a>
+            <a th:if="${staff}" th:href="@{/staff/appointments}">Reception appointments</a>
+            <form th:action="@{/logout}" method="post"><button class="text-button" type="submit">Sign out</button></form>
+        </div>
+        <details class="mobile-menu">
+            <summary>Menu <span aria-hidden="true">+</span></summary>
+            <nav aria-label="Mobile navigation">
+                <a th:href="@{/}">Home</a>
+                <a th:href="@{/services}">Treatments & booking</a>
+                <a th:href="@{/#studio}">Our studio</a>
+                <a th:href="@{/#team}">Our team</a>
+                <a th:href="@{/#visit}">Visit us</a>
+                <a th:if="${!signedIn}" th:href="@{/login}">Sign in</a>
+                <a th:if="${!signedIn}" th:href="@{/register}">Create an account</a>
+                <a th:if="${customer}" th:href="@{/appointments/mine}">My appointments</a>
+                <a th:if="${staff}" th:href="@{/staff/appointments}">Reception appointments</a>
+                <a th:if="${admin}" th:href="@{/admin/users}">Manage accounts</a>
+                <a th:if="${admin}" th:href="@{/admin/treatments}">Manage treatments</a>
+                <form th:if="${signedIn}" th:action="@{/logout}" method="post"><button class="text-button" type="submit">Sign out</button></form>
+            </nav>
+        </details>
+    </div>
+    <nav class="admin-nav" th:if="${admin}" aria-label="Administration">
+        <span>Administration</span>
+        <a th:href="@{/admin/users}">Manage accounts</a>
+        <a th:href="@{/admin/treatments}">Manage treatments</a>
+    </nav>
+</header>
+<footer th:fragment="footer" class="site-footer">
+    <div class="footer-inner">
+        <div><a class="brand" th:href="@{/}">Crystal Beauty</a><p>A little time, just for you.</p></div>
+        <div><h2>Find us</h2><p>Arnotts, Henry Street<br>Dublin, Ireland</p></div>
+        <div><h2>Your visit</h2><p>Wednesday–Sunday<br>08:00–19:00</p><a th:href="@{/services}">Explore treatments ↗</a></div>
+        <div><h2>Your account</h2><a th:if="${!signedIn}" th:href="@{/register}">Create an account</a><a th:if="${!signedIn}" th:href="@{/login}">Sign in</a><a th:if="${customer}" th:href="@{/appointments/mine}">My appointments</a><a th:if="${staff}" th:href="@{/staff/appointments}">Reception appointments</a><a th:href="@{/services#booking-information}">Booking information</a></div>
+    </div>
+    <p class="footer-note">Crystal Beauty · School project demonstration. All payments and refunds are simulated.</p>
+</footer>
+</body>
+</html>
